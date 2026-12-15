@@ -71,8 +71,16 @@ main = do
 -- EXERCISE 1: Write `fizzbuzz` with guards: "FizzBuzz" if divisible by
 --             15, "Fizz" by 3, "Buzz" by 5, otherwise `show n`.
 fizzbuzz :: Int -> String
-fizzbuzz n = undefined
+fizzbuzz n
+  | n `mod` 15 == 0 = "FizzBuzz"
+  | n `mod` 3 == 0 = "Fizz"
+  | n `mod` 5 == 0 = "Buzz"
+  | otherwise = show n
+
 
 -- EXERCISE 2: Write `maxOf3` using if/then/else OR guards.
 maxOf3 :: Int -> Int -> Int -> Int
-maxOf3 a b c = undefined
+maxOf3 a b c
+  | a >= b && a >= c  = a
+  | b >= c = b
+  | otherwise = c
